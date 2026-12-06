@@ -17,7 +17,14 @@
 }
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
 .wrap{max-width:1040px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
-header h1{font-family:var(--display);font-weight:700;font-size:44px;letter-spacing:.5px;margin:0;line-height:1;text-wrap:balance}
+header{position:relative}
+.langs{position:absolute;top:0;right:0;display:flex;gap:8px}
+.langs button{all:unset;cursor:pointer;display:block;width:36px;height:24px;border-radius:4px;overflow:hidden;border:2px solid var(--line);opacity:.55}
+.langs button svg{display:block;width:100%;height:100%}
+.langs button:hover{opacity:.85}
+.langs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.langs button[aria-pressed="true"]{border-color:var(--accent);opacity:1}
+header h1{padding-right:96px;font-family:var(--display);font-weight:700;font-size:44px;letter-spacing:.5px;margin:0;line-height:1;text-wrap:balance}
 header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
 .grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:760px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
@@ -89,8 +96,12 @@ footer p{margin:0 0 6px}
 
 <div class="wrap">
   <header>
+    <div class="langs" role="group" aria-label="Taal">
+      <button type="button" data-lang="nl" title="Nederlands" aria-label="Nederlands"><svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg></button>
+      <button type="button" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+    </div>
     <h1>Tyfoonpaneel</h1>
-    <p>Een natuurkundig berekende tweetonige luchttyfoon. Kies je hoorns, houd een knop ingedrukt en laat los om te stoppen, en kies een omgeving voor de akoestiek. Alles wordt live berekend in je browser, zonder opnames.</p>
+    <p data-en="A physically modelled two-tone air horn. Choose your horns, hold a button and release to stop, and pick an environment for the acoustics. Everything is calculated live in your browser, without recordings.">Een natuurkundig berekende tweetonige luchttyfoon. Kies je hoorns, houd een knop ingedrukt en laat los om te stoppen, en kies een omgeving voor de akoestiek. Alles wordt live berekend in je browser, zonder opnames.</p>
   </header>
 
   <div class="grid">
@@ -115,7 +126,7 @@ footer p{margin:0 0 6px}
           <button class="pad" id="padLow" data-tone="low"><span class="big">Laag</span><span class="small" id="hzLow"></span></button>
           <button class="pad both" id="padBoth" data-tone="both"><span class="big">Samen</span><span class="small">akkoord</span></button>
         </div>
-        <p class="hint">Toetsenbord: <kbd>H</kbd> hoog, <kbd>L</kbd> laag, <kbd>spatie</kbd> samen. Zet je volume eerst niet te hard.</p>
+        <p class="hint" data-en="Keyboard: &lt;kbd&gt;H&lt;/kbd&gt; high, &lt;kbd&gt;L&lt;/kbd&gt; low, &lt;kbd&gt;space&lt;/kbd&gt; both. Don&#x27;t start with the volume too loud.">Toetsenbord: <kbd>H</kbd> hoog, <kbd>L</kbd> laag, <kbd>spatie</kbd> samen. Zet je volume eerst niet te hard.</p>
         <canvas class="scope" id="scope" aria-hidden="true"></canvas>
       </section>
 
@@ -160,7 +171,7 @@ footer p{margin:0 0 6px}
           <div class="ro"><div class="k">Geluid op afstand</div><div class="v" id="roLd">–</div><div class="n" id="roLdN">op 40 m</div></div>
           <div class="ro"><div class="k">Gemeten toon</div><div class="v" id="roHz">–</div><div class="n">uit het model, live</div></div>
         </div>
-        <p class="hint">Het geluid komt uit een natuurkundig model: de luchtdruk duwt het membraan open, de luchtstroom door de spleet laat het trillen en de trechter bepaalt de toon. Bij lage druk spreekt de hoorn zacht en zuiver aan, bij 5 tot 10 bar (het werkbereik in de datasheet) klinkt hij vol en scherp. Kou verlaagt de geluidssnelheid en daarmee de toon.</p>
+        <p class="hint" data-en="The sound comes from a physical model: air pressure pushes the diaphragm open, the airflow through the gap makes it vibrate and the bell sets the pitch. At low pressure the horn speaks softly and cleanly, at 5 to 10 bar (the working range in the datasheet) it sounds full and sharp. Cold lowers the speed of sound and with it the pitch.">Het geluid komt uit een natuurkundig model: de luchtdruk duwt het membraan open, de luchtstroom door de spleet laat het trillen en de trechter bepaalt de toon. Bij lage druk spreekt de hoorn zacht en zuiver aan, bij 5 tot 10 bar (het werkbereik in de datasheet) klinkt hij vol en scherp. Kou verlaagt de geluidssnelheid en daarmee de toon.</p>
       </section>
 
       <section class="card" aria-label="Signalen">
@@ -224,8 +235,8 @@ footer p{margin:0 0 6px}
   </div>
 
   <footer>
-    <p><strong>Over de waarden:</strong> treintyfoons in Europa volgen UIC 644 en EN 15153-2: een lage toon rond 370 Hz (bereik 320 tot 430 Hz) en een hoge toon rond 660 Hz (bereik 590 tot 760 Hz). Bronnen: <a href="https://blog.railcargo.com/en/artikel/makrofon" target="_blank" rel="noopener">Rail Cargo over de Makrofon</a> en <a href="https://railwaynews.net/en-15153-2-europes-two-tone-horn-standard-for-rail-safety.html" target="_blank" rel="noopener">Railway News over EN 15153-2</a>. De toonhoogteregelaar blijft binnen ongeveer twee halve tonen, zodat beide tonen binnen het bereik van de norm blijven. De galm is berekend, niet opgenomen op een echte locatie.</p>
-    <p><strong>Over het hoornmodel:</strong> werkdruk (5 tot 10 bar), luchtverbruik (ongeveer 625 l/min per hoorn bij 8 bar) en geluidsniveau komen uit de <a href="https://railway-news.com/wp-content/uploads/2022/07/Zollner-Makrofon-Signal-Horn.pdf" target="_blank" rel="noopener">Zöllner Makrofon-datasheet</a>. Afmetingen van trechter en membraan staan daar niet in, dus het model is op de toonhoogte afgesteld in plaats van op gemeten maten. Verbruik bij andere drukken en het geluidsniveau op afstand zijn berekend (doorstroming evenredig met de absolute druk, −6 dB per verdubbeling van de afstand), niet gemeten.</p>
+    <p data-en="&lt;strong&gt;About the values:&lt;/strong&gt; train horns in Europe follow UIC 644 and EN 15153-2: a low tone around 370 Hz (range 320 to 430 Hz) and a high tone around 660 Hz (range 590 to 760 Hz). Sources: &lt;a href=&quot;https://blog.railcargo.com/en/artikel/makrofon&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Rail Cargo on the Makrofon&lt;/a&gt; and &lt;a href=&quot;https://railwaynews.net/en-15153-2-europes-two-tone-horn-standard-for-rail-safety.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Railway News on EN 15153-2&lt;/a&gt;. The pitch control stays within about two semitones, so both tones stay within the range of the standard. The reverb is calculated, not recorded at a real location."><strong>Over de waarden:</strong> treintyfoons in Europa volgen UIC 644 en EN 15153-2: een lage toon rond 370 Hz (bereik 320 tot 430 Hz) en een hoge toon rond 660 Hz (bereik 590 tot 760 Hz). Bronnen: <a href="https://blog.railcargo.com/en/artikel/makrofon" target="_blank" rel="noopener">Rail Cargo over de Makrofon</a> en <a href="https://railwaynews.net/en-15153-2-europes-two-tone-horn-standard-for-rail-safety.html" target="_blank" rel="noopener">Railway News over EN 15153-2</a>. De toonhoogteregelaar blijft binnen ongeveer twee halve tonen, zodat beide tonen binnen het bereik van de norm blijven. De galm is berekend, niet opgenomen op een echte locatie.</p>
+    <p data-en="&lt;strong&gt;About the horn model:&lt;/strong&gt; working pressure (5 to 10 bar), air consumption (about 625 l/min per horn at 8 bar) and sound level come from the &lt;a href=&quot;https://railway-news.com/wp-content/uploads/2022/07/Zollner-Makrofon-Signal-Horn.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Zöllner Makrofon datasheet&lt;/a&gt;. Bell and diaphragm dimensions are not listed there, so the model is tuned to the pitch instead of measured sizes. Consumption at other pressures and the sound level at a distance are calculated (flow proportional to absolute pressure, −6 dB per doubling of distance), not measured."><strong>Over het hoornmodel:</strong> werkdruk (5 tot 10 bar), luchtverbruik (ongeveer 625 l/min per hoorn bij 8 bar) en geluidsniveau komen uit de <a href="https://railway-news.com/wp-content/uploads/2022/07/Zollner-Makrofon-Signal-Horn.pdf" target="_blank" rel="noopener">Zöllner Makrofon-datasheet</a>. Afmetingen van trechter en membraan staan daar niet in, dus het model is op de toonhoogte afgesteld in plaats van op gemeten maten. Verbruik bij andere drukken en het geluidsniveau op afstand zijn berekend (doorstroming evenredig met de absolute druk, −6 dB per verdubbeling van de afstand), niet gemeten.</p>
     <p>Dit is een fanproject en is niet verbonden aan NS.</p>
   </footer>
 </div>
@@ -256,6 +267,91 @@ const HORNS=[
 ];
 const SERIES=[{code:"Tyfoon", name:"Kies je hoorns", high:660, low:370,
   desc:"Kies een hoge en een lage hoorn uit de datasheets van Zöllner en Kockum. Treinen in Europa, ook in Nederland, gebruiken volgens EN 15153-2 een hoge toon van 590–760 Hz en een lage van 320–430 Hz. Welk merk NS per serie gebruikt, is niet openbaar."}];
+// ---------- Taal / language ----------
+const EN={
+ "Taal":"Language","Tyfoon":"Typhoon","Kies je hoorns":"Choose your horns",
+ "Kies een hoge en een lage hoorn uit de datasheets van Zöllner en Kockum. Treinen in Europa, ook in Nederland, gebruiken volgens EN 15153-2 een hoge toon van 590–760 Hz en een lage van 320–430 Hz. Welk merk NS per serie gebruikt, is niet openbaar.":"Choose a high and a low horn from the Zöllner and Kockum datasheets. Under EN 15153-2, trains in Europe, including the Netherlands, use a high tone of 590–760 Hz and a low tone of 320–430 Hz. Which brand NS uses per train series is not public.",
+ "Hoge hoorn":"High horn","Lage hoorn":"Low horn","Tyfoon (ingedrukt houden)":"Horn (press and hold)",
+ "Hoog":"High","Laag":"Low","Samen":"Both","akkoord":"chord","hoog":"high","laag":"low",
+ "Luchtsysteem":"Air system","Luchtsysteem en membraan":"Air system and diaphragm",
+ "Schema: één persluchtleiding die splitst naar twee tyfoons, elk met eigen klep, membraan en trechter":"Diagram: one compressed-air line that splits to two horns, each with its own valve, diaphragm and bell",
+ "perslucht":"supply","klep":"valve","membraan":"diaphragm","hoge tyfoon":"high horn","lage tyfoon":"low horn",
+ "Luchtdruk":"Air pressure","Membraanspanning":"Diaphragm tension","Luchttemperatuur":"Air temperature","Turbulentie in de luchtstroom":"Turbulence in the airflow",
+ "Luchtverbruik":"Air consumption","beide hoorns samen":"both horns together","Geluid op 1 m":"Sound at 1 m","hoog / laag":"high / low",
+ "Geluid op afstand":"Sound at a distance","Gemeten toon":"Measured pitch","uit het model, live":"from the model, live",
+ "Signalen":"Signals","Signalen afspelen":"Play signals","Kort hoog":"Short high","Kort laag":"Short low",
+ "Hoog, dan laag":"High, then low","Laag, dan hoog":"Low, then high",
+ "Hoog lang, laag kort":"High long, low short","Hoog kort, laag lang":"High short, low long",
+ "Laag lang, hoog kort":"Low long, high short","Laag kort, hoog lang":"Low short, high long",
+ "Hoog kort, laag kort":"High short, low short","Hoog lang, laag lang":"High long, low long",
+ "Laag kort, hoog kort":"Low short, high short","Laag lang, hoog lang":"Low long, high long",
+ "Waarschuwing":"Warning","Pauze tussen de tonen":"Pause between tones",
+ "Opnemen":"Record","Opnemen en exporteren":"Record and export","Opname starten":"Start recording","Stop en bewaar":"Stop and save",
+ "Voorbijrijden opnemen":"Record a pass-by",
+ "Start een opname, speel tonen of signalen af en druk op stop. Je krijgt een WAV-bestand (stereo, met galm en doppler).":"Start a recording, play tones or signals and press stop. You get a WAV file (stereo, with reverb and Doppler).",
+ "Opname loopt:":"Recording:","Opname was leeg.":"Recording was empty.","Geen geluid opgenomen.":"No sound recorded.","Bewaard:":"Saved:",
+ "Akoestiek":"Acoustics","Droog":"Dry","alleen de hoorn":"just the horn","Open spoor":"Open track","weiland, echo in de verte":"fields, distant echo",
+ "Tussen gebouwen":"Between buildings","stad, kaatsende gevels":"city, reflecting facades","Station":"Station","grote overkapping":"large train shed",
+ "Tunnel":"Tunnel","lange, metalige galm":"long, metallic reverb",
+ "Afstand tot de trein":"Distance to the train","Hoeveelheid galm":"Amount of reverb","Snelheid voorbijrijden":"Pass-by speed",
+ "Patroon":"Pattern","Hoog eerst":"High first","Laag eerst":"Low first","Pauze tussen hoog en laag":"Pause between high and low",
+ "Trein rijdt voorbij":"Train passes by",
+ "Bij het voorbijrijden hoor je de toon dalen (dopplereffect) en schuift het geluid van links naar rechts. Gebruik een koptelefoon voor het beste effect.":"As the train passes you hear the pitch drop (Doppler effect) and the sound moves from left to right. Use headphones for the best effect.",
+ "Instellingen":"Settings","Toonhoogte":"Pitch","Duur per stoot (signalen)":"Duration per blast (signals)","Volume":"Volume",
+ "Dit is een fanproject en is niet verbonden aan NS.":"This is a fan project and is not affiliated with NS.",
+ "buiten de normbanden":"outside the standard's bands","Toon":"Tone","Norm":"Standard","Werkdruk":"Working pressure","Gewicht":"Weight",
+ "Opmerking":"Note","bij":"at","bron":"source","halve tonen":"semitones","slap":"slack","strak":"tight","normaal":"normal","km/u":"km/h",
+ "hoog / laag op":"high / low at","(onder werkdruk)":"(below working pressure)",
+ "Messing huis, stalen trechter. 129–137 dB(C) op 1 m.":"Brass housing, steel bell. 129–137 dB(C) at 1 m.",
+ "Membraan met twee O-ringen. Zuinig: 278 l/min.":"Diaphragm with two O-rings. Economical: 278 l/min.",
+ "Lichtste uitvoering.":"Lightest version.","Iets lagere hoge toon.":"Slightly lower high tone.",
+ "125 dB(A) op 5 m, omgerekend naar 1 m. Werkdruk niet vermeld (aanname 5–10 bar); verbruik 5 tot 8 l/s.":"125 dB(A) at 5 m, converted to 1 m. Working pressure not stated (assumed 5–10 bar); consumption 5 to 8 l/s.",
+ "Middentoon, valt tussen de twee normbanden in.":"Middle tone, falls between the two bands of the standard.",
+ "Voor lightrail en werkvoertuigen. 134–139 dB(A) op 1 m.":"For light rail and work vehicles. 134–139 dB(A) at 1 m.",
+ "Zachter: 126–131 dB(A) op 1 m.":"Quieter: 126–131 dB(A) at 1 m.","Membraan met twee O-ringen.":"Diaphragm with two O-rings.",
+ "Grote, zware uitvoering.":"Large, heavy version.","Diepste spoorhoorn in de lijst.":"Deepest rail horn in the list.",
+ "Scheepshoorn ter vergelijking, geen treinhoorn. 6 tot 30 bar.":"Ship horn for comparison, not a train horn. 6 to 30 bar.",
+ "Scheepshoorn ter vergelijking, geen treinhoorn.":"Ship horn for comparison, not a train horn."
+};
+let lang="nl";
+try{const q=new URLSearchParams(location.search).get("lang"), s=localStorage.getItem("tyfoon-lang"); lang=(q==="en"||q==="nl")?q:(s==="en"?"en":"nl");}catch(e){}
+function T(nl){
+  if(lang!=="en") return nl;
+  if(EN[nl]!==undefined) return EN[nl];
+  return String(nl).replace("(spoor)","(rail)").replace("(schip)","(ship)");
+}
+// Teksten in de HTML: originelen (Nederlands) worden bij het laden vastgelegd.
+const DYN=new Set(["nowCode","nowName","nowDesc","spec","selHigh","selLow","hzHigh","hzLow","roFlow","roL1","roLd","roLdN","roHz","recLbl","recInfo","dgP","dgFH","dgFL"]);
+const textOrig=[], attrOrig=[], htmlOrig=[];
+function captureTexts(){
+  document.querySelectorAll("[data-en]").forEach(el=>htmlOrig.push([el,el.innerHTML]));
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
+    const p=n.parentElement; if(!p||p.closest("script,style,output,[data-en]")) return NodeFilter.FILTER_REJECT;
+    for(let e=p;e;e=e.parentElement){ if(e.id&&DYN.has(e.id)) return NodeFilter.FILTER_REJECT; }
+    const k=n.nodeValue.trim(); return k&&EN[k]!==undefined?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  for(let n;(n=w.nextNode());) textOrig.push([n,n.nodeValue]);
+  document.querySelectorAll("[aria-label],optgroup[label]").forEach(el=>{
+    ["aria-label","label"].forEach(a=>{const v=el.getAttribute(a); if(v&&EN[v]!==undefined) attrOrig.push([el,a,v]);});
+  });
+}
+function setLang(l){
+  lang=l; document.documentElement.lang=l;
+  try{localStorage.setItem("tyfoon-lang",l)}catch(e){}
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false"));
+  htmlOrig.forEach(([el,h])=>{el.innerHTML=l==="en"?el.dataset.en:h;});
+  textOrig.forEach(([n,v])=>{const k=v.trim(); n.nodeValue=l==="en"?v.replace(k,EN[k]):v;});
+  attrOrig.forEach(([el,a,v])=>el.setAttribute(a,T(v)));
+  $("recLbl").textContent=T(rec.on?"Stop en bewaar":"Opname starten");
+  $("recInfo").textContent="";
+  select(SERIES.indexOf(cur)); fillSelects(); renderSpec(); readouts();
+  document.querySelectorAll("input[type=range]").forEach(r=>r.dispatchEvent(new Event("input")));
+}
+function initLang(){
+  captureTexts();
+  document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+  setLang(lang);
+}
+
 const hornById=id=>HORNS.find(h=>h.id===id);
 let hornHigh=hornById("m75f660"), hornLow=hornById("m75f370");
 let cur = SERIES[0];
@@ -267,27 +363,27 @@ function semis(){return parseFloat($("pitch").value)}
 function f(hz){return hz*Math.pow(2,semis()/12)}
 function select(i){
   cur=SERIES[i];
-  $("nowCode").textContent=cur.code; $("nowName").textContent=cur.name; $("nowDesc").textContent=cur.desc;
+  $("nowCode").textContent=T(cur.code); $("nowName").textContent=T(cur.name); $("nowDesc").textContent=T(cur.desc);
   updHz();
 }
-function inBand(h){return h.f>=590&&h.f<=760?"hoog":h.f>=320&&h.f<=430?"laag":null;}
+function inBand(h){return h.f>=590&&h.f<=760?T("hoog"):h.f>=320&&h.f<=430?T("laag"):null;}
 function fillSelects(){
   [["selHigh",hornHigh],["selLow",hornLow]].forEach(([id,sel])=>{
     const el=$(id); el.innerHTML="";
-    HORNS.forEach(h=>{const o=document.createElement("option");o.value=h.id;o.textContent=h.f+" Hz · "+h.name;if(h===sel)o.selected=true;el.appendChild(o);});
+    HORNS.forEach(h=>{const o=document.createElement("option");o.value=h.id;o.textContent=h.f+" Hz · "+T(h.name);if(h===sel)o.selected=true;el.appendChild(o);});
   });
 }
 function renderSpec(){
-  const row=(k,fn)=>`<tr><th>${k}</th><td>${fn(hornHigh)}</td><td>${fn(hornLow)}</td></tr>`;
-  const band=h=>{const b=inBand(h);return b?`<span class="tag ok">EN 15153-2 ${b}</span>`:`<span class="tag">buiten de normbanden</span>`;};
-  $("spec").innerHTML=`<table><thead><tr><th></th><th>Hoog</th><th>Laag</th></tr></thead><tbody>
+  const row=(k,fn)=>`<tr><th>${T(k)}</th><td>${fn(hornHigh)}</td><td>${fn(hornLow)}</td></tr>`;
+  const band=h=>{const b=inBand(h);return b?`<span class="tag ok">EN 15153-2 ${b}</span>`:`<span class="tag">${T("buiten de normbanden")}</span>`;};
+  $("spec").innerHTML=`<table><thead><tr><th></th><th>${T("Hoog")}</th><th>${T("Laag")}</th></tr></thead><tbody>
   ${row("Toon",h=>h.f+" Hz ±"+h.tol)}
   ${row("Norm",band)}
   ${row("Werkdruk",h=>h.pmin+"–"+h.pmax+" bar")}
-  ${row("Luchtverbruik",h=>fmt(h.flow)+" l/min bij "+h.pnom+" bar")}
+  ${row("Luchtverbruik",h=>fmt(h.flow)+" l/min "+T("bij")+" "+h.pnom+" bar")}
   ${row("Geluid op 1 m",h=>"≈ "+fmt(h.spl1)+" "+h.unit)}
-  ${row("Gewicht",h=>h.weight+(h.size?" · "+h.size:""))}
-  ${row("Opmerking",h=>h.note+` <a href="${h.src}" target="_blank" rel="noopener">bron</a>`)}
+  ${row("Gewicht",h=>fmt(h.weight)+(h.size?" · "+h.size:""))}
+  ${row("Opmerking",h=>T(h.note)+` <a href="${h.src}" target="_blank" rel="noopener">${T("bron")}</a>`)}
   </tbody></table>`;
 }
 function applyHorns(){
@@ -312,12 +408,12 @@ function animDiagram(){
   });
 }
 function updHz(){ if($("dgFH")){$("dgFH").textContent=Math.round(f(cur.high))+" Hz";$("dgFL").textContent=Math.round(f(cur.low))+" Hz";} $("hzHigh").textContent=Math.round(f(cur.high))+" Hz";$("hzLow").textContent=Math.round(f(cur.low))+" Hz"}
-const fmt=v=>String(v).replace(".",",");
+const fmt=v=>lang==="en"?String(v).replace(/(\d),(\d)/g,"$1.$2"):String(v).replace(".",",");
 function bindOut(id,out,fn){const el=$(id);const u=()=>{$(out).textContent=fn(parseFloat(el.value));};el.addEventListener("input",u);u();}
-bindOut("pitch","pitchOut",v=>(v>0?"+":"")+fmt(v)+" halve tonen");
+bindOut("pitch","pitchOut",v=>(v>0?"+":"")+fmt(v)+" "+T("halve tonen"));
 bindOut("dur","durOut",v=>fmt(v.toFixed(2).replace(/0$/,""))+" s");
 bindOut("bar","barOut",v=>fmt(v.toFixed(1))+" bar");
-bindOut("lip","lipOut",v=>v<0.93?"slap":v>0.97?"strak":"normaal");
+bindOut("lip","lipOut",v=>T(v<0.93?"slap":v>0.97?"strak":"normaal"));
 bindOut("temp","tempOut",v=>v+" °C");
 bindOut("turb","turbOut",v=>v+"%");
 bindOut("vol","volOut",v=>v+"%");
@@ -332,7 +428,7 @@ function measure(b){
   const now=performance.now(); if(now-lastMeasure<250) return; lastMeasure=now;
   let e=0; for(let i=0;i<1024;i++) e+=b[i]*b[i];
   if(e<1e-3){ $("roHz").textContent="–"; return; }
-  if(gates.high>0&&gates.low>0){ $("roHz").textContent="akkoord"; return; }
+  if(gates.high>0&&gates.low>0){ $("roHz").textContent=T("akkoord"); return; }
   const sr=ctx.sampleRate; const cAt=L=>{let c=0;for(let i=0;i<1024;i++)c+=b[i]*b[i+L];return c;};
   const lo=Math.floor(sr/1000), hi=Math.floor(sr/250), cs=[]; let mx=-1e9;
   for(let L=lo;L<hi;L++){const c=cAt(L); cs.push(c); if(c>mx)mx=c;}
@@ -423,7 +519,7 @@ function applyDist(){
 document.querySelectorAll("#envs button").forEach(b=>b.addEventListener("click",()=>{envKey=b.dataset.env;applyEnv();}));
 bindOut("dist","distOut",v=>v+" m");
 bindOut("wet","wetOut",v=>v+"%");
-bindOut("speed","speedOut",v=>v+" km/u");
+bindOut("speed","speedOut",v=>v+" "+T("km/u"));
 bindOut("gap","gapOut",v=>fmt(+v.toFixed(2))+" s");
 bindOut("sgap","sgapOut",v=>fmt(+v.toFixed(2))+" s");
 $("dist").addEventListener("input",applyDist);
@@ -533,16 +629,16 @@ function wavBytes(L,R,n,sr){
     v.setInt16(o,Math.max(-1,Math.min(1,a[i]))*32767,true);v.setInt16(o+2,Math.max(-1,Math.min(1,b[i]))*32767,true);o+=4;}}
   return new Uint8Array(buf);
 }
-function recStart(){ ensure(); rec.L=[];rec.R=[];rec.n=0;rec.on=true;rec.t0=performance.now(); $("recLbl").textContent="Stop en bewaar"; tickRec(); }
-function tickRec(){ if(!rec.on) return; $("recInfo").textContent="Opname loopt: "+fmt(((performance.now()-rec.t0)/1000).toFixed(1))+" s"; setTimeout(tickRec,200); }
+function recStart(){ ensure(); rec.L=[];rec.R=[];rec.n=0;rec.on=true;rec.t0=performance.now(); $("recLbl").textContent=T("Stop en bewaar"); tickRec(); }
+function tickRec(){ if(!rec.on) return; $("recInfo").textContent=T("Opname loopt:")+" "+fmt(((performance.now()-rec.t0)/1000).toFixed(1))+" s"; setTimeout(tickRec,200); }
 function recStop(){
-  rec.on=false; $("recLbl").textContent="Opname starten";
-  if(rec.n<1000){ $("recInfo").textContent="Opname was leeg."; return; }
+  rec.on=false; $("recLbl").textContent=T("Opname starten");
+  if(rec.n<1000){ $("recInfo").textContent=T("Opname was leeg."); return; }
   // stilte aan begin en eind wegknippen
   const L=[].concat(...rec.L.map(a=>Array.from(a))), Rr=[].concat(...rec.R.map(a=>Array.from(a)));
   let a=0,b=L.length-1; const th=0.002; while(a<b&&Math.abs(L[a])<th&&Math.abs(Rr[a])<th)a++; while(b>a&&Math.abs(L[b])<th&&Math.abs(Rr[b])<th)b--;
   const Ls=Float32Array.from(L.slice(a,b+1)), Rs=Float32Array.from(Rr.slice(a,b+1));
-  if(Ls.length<100){ $("recInfo").textContent="Geen geluid opgenomen."; return; }
+  if(Ls.length<100){ $("recInfo").textContent=T("Geen geluid opgenomen."); return; }
   const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,"-");
   const wav=wavBytes([Ls],[Rs],Ls.length,ctx.sampleRate);
   const secs=(Ls.length/ctx.sampleRate).toFixed(1);
@@ -551,7 +647,7 @@ function recStop(){
   const link=document.createElement("a"); link.href=url; link.download="tyfoon-"+stamp+".wav";
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),10000);
-  $("recInfo").textContent="Bewaard: "+fmt(secs)+" s WAV.";
+  $("recInfo").textContent=T("Bewaard:")+" "+fmt(secs)+" s WAV.";
 }
 $("recBtn").addEventListener("click",()=>rec.on?recStop():recStart());
 $("recPass").addEventListener("click",()=>{
@@ -636,9 +732,9 @@ function readouts(){
   $("roL1").classList.toggle("ok",false);
   const Ld=h=>L1(h)-20*Math.log10(Math.max(d,1))-0.004*d;
   $("roLd").textContent=silent?"–":pair(Ld);
-  $("roLdN").textContent="hoog / laag op "+d+" m";
+  $("roLdN").textContent=T("hoog / laag op")+" "+d+" m";
   const under=bar<Math.min(hornHigh.pmin,hornLow.pmin);
-  $("dgP").textContent=fmt(bar.toFixed(1))+" bar"+(under?" (onder werkdruk)":"");
+  $("dgP").textContent=fmt(bar.toFixed(1))+" bar"+(under?" "+T("(onder werkdruk)"):"");
 }
 
 // ---------- Ingedrukt houden ----------
@@ -704,6 +800,7 @@ function drawScope(){
   })();
 }
 
+initLang();
 select(0);
 try{const v=(localStorage.getItem("tyfoon-horns")||"").split(",");if(hornById(v[0]))hornHigh=hornById(v[0]);if(hornById(v[1]))hornLow=hornById(v[1]);}catch(e){}
 fillSelects();
